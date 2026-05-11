@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AIME Enterprise — See Your Value</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--aime:#009CDE;--deep:#013BA6;--elec:#0D50E7;--lite:#71C5E8;--steel:#34657F;--gray:#878787;--bg:#0C1A2E;--bg2:#112640;--bg3:#17304F;--sur:#1B3A5C;--gold:#E8B84B;--green:#2DD4A0;--w:#FFF;--w95:rgba(255,255,255,.95);--w80:rgba(255,255,255,.8);--w60:rgba(255,255,255,.6);--w40:rgba(255,255,255,.4);--w25:rgba(255,255,255,.25);--w15:rgba(255,255,255,.15);--w08:rgba(255,255,255,.08);--w04:rgba(255,255,255,.04);--r:12px}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--w);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;top:-20%;left:-10%;width:120%;height:60%;background:radial-gradient(ellipse at 30% 20%,rgba(0,156,222,.07) 0%,transparent 65%),radial-gradient(ellipse at 70% 40%,rgba(1,59,166,.05) 0%,transparent 50%);pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;bottom:-10%;right:-10%;width:80%;height:50%;background:radial-gradient(ellipse at 60% 80%,rgba(13,80,231,.04) 0%,transparent 60%);pointer-events:none;z-index:0}
+.p{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 20px 100px}
+
+.hd{padding:52px 0 36px;text-align:center}
+.logo{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;letter-spacing:6px;color:var(--w);margin-bottom:28px;text-transform:uppercase}
+.logo .d{width:4px;height:4px;border-radius:50%;background:var(--aime);display:inline-block}
+.hd h1{font-family:'Playfair Display',Georgia,serif;font-size:32px;font-weight:800;line-height:1.15;color:var(--w);letter-spacing:-.3px;margin-bottom:16px}
+.hd h1 em{font-style:italic;background:linear-gradient(135deg,var(--lite),var(--aime));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hd-sub{font-size:14px;line-height:1.7;color:var(--w40);max-width:360px;margin:0 auto}
+.rule{width:32px;height:2px;margin:24px auto;background:linear-gradient(90deg,transparent,var(--aime),transparent)}
+.yr1-badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);background:rgba(232,184,75,.1);border:1px solid rgba(232,184,75,.2);padding:4px 12px;border-radius:20px;margin-top:12px}
+
+.is{margin-bottom:8px}
+.il{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--w60);margin-bottom:12px;display:block}
+.ish{position:relative;border-radius:14px;padding:1.5px;background:linear-gradient(135deg,var(--deep),var(--bg3) 40%,var(--steel));transition:all .3s}
+.ish:focus-within{background:linear-gradient(135deg,var(--aime),var(--elec) 50%,var(--lite));box-shadow:0 0 40px rgba(0,156,222,.12)}
+.isi{display:flex;align-items:center;background:var(--bg);border-radius:12.5px;overflow:hidden}
+.ipx{padding:0 0 0 20px;font-size:24px;font-weight:600;color:var(--w60);user-select:none;line-height:1}
+#lo{flex:1;border:none;background:0 0;font-family:'Playfair Display',serif;font-size:38px;font-weight:800;color:var(--w);padding:20px 8px 20px 10px;outline:none;min-width:0;caret-color:var(--aime)}
+#lo::placeholder{color:var(--w15)}
+.isx{padding:0 20px 0 0;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--w25);white-space:nowrap}
+
+.sa{margin:16px 0 12px;padding:0 2px}
+.sp{display:flex;justify-content:space-between;margin-bottom:8px}
+.sp span{font-size:9px;font-weight:500;color:var(--w25);letter-spacing:.5px}
+input[type=range]{width:100%;height:2px;border-radius:1px;background:var(--w08);outline:none;-webkit-appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--aime);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--deep),0 2px 16px rgba(0,156,222,.3);cursor:pointer;transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:active{transform:scale(1.15);box-shadow:0 0 0 2px var(--aime),0 4px 24px rgba(0,156,222,.4)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--aime);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--deep);cursor:pointer}
+
+.tr{overflow:hidden;max-height:0;opacity:0;transition:max-height .5s cubic-bezier(.4,0,.2,1),opacity .4s,margin .4s;margin-bottom:0}
+.tr.s{max-height:140px;opacity:1;margin-bottom:20px}
+.tp{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--w04);border:1px solid var(--w08);border-radius:var(--r);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ti{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;font-weight:800;color:var(--w);flex-shrink:0}
+.tn{font-size:15px;font-weight:700;color:var(--w)}
+.trn{font-size:11px;color:var(--w40);margin-top:1px}
+.tc{text-align:right}
+.tcn{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:var(--w);line-height:1}
+.tcl{font-size:9px;color:var(--w25);letter-spacing:.5px}
+.tcf{font-size:9px;color:var(--gold);margin-top:2px}
+
+.txr{display:flex;align-items:center;justify-content:space-between;padding:14px 0;margin-bottom:28px;border-top:1px solid var(--w08);border-bottom:1px solid var(--w08)}
+.txl{font-size:13px;font-weight:600;color:var(--w60)}
+.txs{font-size:10px;color:var(--w25);margin-top:2px}
+.sw{position:relative;width:44px;height:24px;flex-shrink:0}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.swt{position:absolute;inset:0;background:var(--w15);border-radius:12px;cursor:pointer;transition:background .25s}
+.sw input:checked+.swt{background:var(--deep)}
+.swk{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--w);transition:transform .25s cubic-bezier(.4,0,.2,1);pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.sw input:checked~.swk{transform:translateX(20px);background:var(--aime)}
+
+.rs{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.rs.s{opacity:1;transform:translateY(0);pointer-events:auto}
+
+.tt{display:none;margin-bottom:20px;padding:18px 20px;border-radius:var(--r);background:linear-gradient(135deg,#0C0630,#1A0D52 60%,#2A1270);border:1px solid rgba(99,102,241,.25);position:relative;overflow:hidden}
+.tt.s{display:block}
+.tt::after{content:'';position:absolute;top:-40%;right:-20%;width:160px;height:160px;background:radial-gradient(circle,rgba(0,156,222,.06) 0%,transparent 70%);pointer-events:none}
+.tte{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.ttt{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--w);line-height:1.3;margin-bottom:6px}
+.ttd{font-size:12px;color:rgba(165,180,252,.6);line-height:1.55}
+.ttf{display:flex;gap:12px;margin-top:10px}
+.ttf-card{flex:1;background:rgba(255,255,255,.05);border-radius:8px;padding:10px;text-align:center}
+.ttf-card .lbl{font-size:8px;color:rgba(165,180,252,.5);text-transform:uppercase;letter-spacing:1px}
+.ttf-card .val{font-family:'Playfair Display',serif;font-size:16px;font-weight:800;color:var(--gold);margin-top:2px}
+.ttf-card .sub{font-size:8px;color:rgba(165,180,252,.4);margin-top:1px}
+
+.br{text-align:center;padding:36px 0 28px;position:relative}
+.br::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;background:radial-gradient(circle,rgba(0,156,222,.05) 0%,transparent 70%);pointer-events:none}
+.brl{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--steel);margin-bottom:8px}
+.brn{font-family:'Playfair Display',serif;font-size:clamp(44px,12vw,64px);font-weight:900;line-height:1;background:linear-gradient(180deg,var(--w) 30%,var(--lite));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px}
+.brs{font-size:12px;color:var(--w40);line-height:1.5}
+
+.ms{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:20px}
+.mc{background:var(--w04);border:1px solid var(--w08);border-radius:var(--r);padding:16px 12px;text-align:center;position:relative;overflow:hidden}
+.mc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.mc.a::before{background:var(--aime)}.mc.b::before{background:var(--elec)}.mc.c::before{background:var(--green)}
+.mcl{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--w25);margin-bottom:8px}
+.mcv{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;line-height:1.1;margin-bottom:4px}
+.mc.a .mcv{color:var(--lite)}.mc.b .mcv{color:var(--aime)}.mc.c .mcv{color:var(--green)}
+.mcs{font-size:10px;color:var(--w25);line-height:1.4}
+
+.gb{background:var(--bg2);border:1px solid var(--w08);border-radius:var(--r);padding:18px 20px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.gbl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--steel);margin-bottom:4px}
+.gbv{font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--aime)}
+.gbd{font-size:12px;color:var(--w40);line-height:1.5;text-align:right;flex:1}
+
+.bk{background:var(--bg2);border:1px solid var(--w08);border-radius:var(--r);overflow:hidden;margin-bottom:20px}
+.bkh{padding:12px 18px;background:var(--deep);display:flex;justify-content:space-between;align-items:center}
+.bkt{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--lite)}
+.bkn{font-size:11px;font-weight:700;color:var(--w)}
+.bkr{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-bottom:1px solid var(--w04);font-size:12px}
+.bkr:last-child{border-bottom:none}
+.bkrl{color:var(--w60);flex:1;padding-right:12px}
+.bkrv{font-weight:700;color:var(--lite);white-space:nowrap}
+.bkrv.ng{color:#F87171}
+.bktt{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--w04)}
+.bktl{font-size:12px;font-weight:700;color:var(--w80)}
+.bktv{font-family:'Playfair Display',serif;font-size:18px;font-weight:800;color:var(--aime)}
+.bknt{display:none;padding:10px 18px;font-size:10px;color:var(--steel);line-height:1.5;border-top:1px solid var(--w04)}
+.bknt.s{display:block}
+
+.cp{background:var(--bg2);border:1.5px solid var(--deep);border-radius:var(--r);padding:28px 22px;margin-bottom:16px;text-align:center}
+.cpe{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--aime);margin-bottom:8px}
+.cpt{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--w);margin-bottom:8px;line-height:1.3}
+.cps{font-size:12px;color:var(--w40);margin-bottom:22px;line-height:1.6}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.ff input{width:100%;border:1.5px solid var(--w08);border-radius:8px;padding:13px 14px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--w);background:var(--bg);outline:none;transition:border-color .15s}
+.ff input:focus{border-color:var(--aime);background:var(--bg2)}
+.ff input::placeholder{color:var(--w25)}
+.fu{grid-column:1/-1}
+.cta{width:100%;background:var(--aime);color:var(--w);border:none;border-radius:10px;padding:16px 24px;font-size:15px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;letter-spacing:.3px;transition:background .15s,transform .1s,box-shadow .2s;margin-top:6px}
+.cta:hover{background:var(--elec);box-shadow:0 4px 24px rgba(0,156,222,.3)}
+.cta:active{transform:scale(.98)}
+.cpf{font-size:10px;color:var(--w25);margin-top:12px;line-height:1.5}
+
+.su{background:var(--bg2);border:1px solid var(--w08);border-radius:var(--r);padding:32px 22px;text-align:center;display:none}
+.su.s{display:block}
+.sui{width:48px;height:48px;border-radius:50%;background:var(--aime);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:20px;color:var(--w)}
+.sut{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--w);margin-bottom:8px}
+.sus{font-size:13px;color:var(--w40);margin-bottom:24px;line-height:1.6}
+.bb{display:inline-block;background:var(--aime);color:var(--w);border-radius:10px;padding:14px 32px;font-size:15px;font-weight:700;font-family:'DM Sans',sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.bb:hover{background:var(--elec)}
+.bbn{font-size:11px;color:var(--w25);margin-top:10px}
+
+.ft{margin-top:48px;padding-top:24px;border-top:1px solid var(--w04);text-align:center;font-size:10px;color:var(--w25);line-height:1.7}
+.ft strong{color:var(--w40)}
+
+@media(max-width:420px){.p{padding:0 16px 80px}.ms{grid-template-columns:1fr;gap:6px}.fg{grid-template-columns:1fr}.gb{flex-direction:column;text-align:center}.gbd{text-align:center}.ttf{flex-direction:column;gap:6px}}
+</style>
+</head>
+<body>
+<div class="p">
+  <div class="hd">
+    <div class="logo">A <span class="d"></span> I <span class="d"></span> M <span class="d"></span> E</div>
+    <h1>What is your brokerage<br><em>really worth</em> to AIME?</h1>
+    <div class="rule"></div>
+    <p class="hd-sub">Enter your LO count. See your tier, your value, and your real cost — in seconds.</p>
+    <div class="yr1-badge">Year 1 Pricing — 2026</div>
+  </div>
+
+  <div class="is">
+    <label class="il" for="lo">How many loan officers are on your team?</label>
+    <div class="ish"><div class="isi">
+      <div class="ipx">#</div>
+      <input type="number" id="lo" placeholder="0" min="1" max="5000" inputmode="numeric" oninput="I(this.value)">
+      <div class="isx">LOAN OFFICERS</div>
+    </div></div>
+    <div class="sa">
+      <div class="sp"><span>1</span><span>10</span><span>50</span><span>100</span><span>200</span><span>500+</span></div>
+      <input type="range" id="sl" min="1" max="700" value="1" oninput="S(this.value)">
+    </div>
+  </div>
+
+  <div class="tr" id="tr"><div class="tp">
+    <div class="ti" id="ti">\u2014</div>
+    <div style="flex:1"><div class="tn" id="tn">\u2014</div><div class="trn" id="trn">\u2014</div></div>
+    <div class="tc"><div class="tcn" id="tcn">\u2014</div><div class="tcl">per month</div><div class="tcf" id="tcf"></div></div>
+  </div></div>
+
+  <div class="txr">
+    <div><div class="txl">Show after-tax cost</div><div class="txs">IRS \u00a7162 \u2014 fully deductible</div></div>
+    <label class="sw"><input type="checkbox" id="tx" checked onchange="C()"><div class="swt"></div><div class="swk"></div></label>
+  </div>
+
+  <div class="rs" id="rs">
+    <div class="tt" id="tt">
+      <div class="tte">\u2605 Founding AIME Titan \u2014 invitation only</div>
+      <div class="ttt">You qualify for the most exclusive offer in AIME history.</div>
+      <div class="ttd">Only 5 brokerages. Ever. Permanent "Founding AIME Titan" title. Jonathan Haddad makes these calls personally.</div>
+      <div class="ttf">
+        <div class="ttf-card"><div class="lbl">200\u2013499 LOs</div><div class="val">$3,499</div><div class="sub">/mo \u2022 Year 1 only</div></div>
+        <div class="ttf-card"><div class="lbl">500+ LOs</div><div class="val">$5,000</div><div class="sub">/mo \u2022 Year 1 only</div></div>
+      </div>
+    </div>
+    <div class="br">
+      <div class="brl">AIME value delivered to you</div>
+      <div class="brn" id="bv">\u2014</div>
+      <div class="brs" id="bs">in annual retail value, included in your membership</div>
+    </div>
+    <div class="ms">
+      <div class="mc a"><div class="mcl">Monthly cost</div><div class="mcv" id="mm">\u2014</div><div class="mcs">your enterprise fee</div></div>
+      <div class="mc b"><div class="mcl">Value multiple</div><div class="mcv" id="mx">\u2014</div><div class="mcs" id="mxs">value per $1 paid</div></div>
+      <div class="mc c" id="mtc"><div class="mcl">After-tax cost</div><div class="mcv" id="mt">\u2014</div><div class="mcs" id="mts">annual at 35% rate</div></div>
+    </div>
+    <div class="gb">
+      <div><div class="gbl">Value gap</div><div class="gbv" id="gv">\u2014</div></div>
+      <div class="gbd" id="gd">More value than you pay \u2014 every year.</div>
+    </div>
+    <div class="bk">
+      <div class="bkh"><div class="bkt">What's included</div><div class="bkn" id="bn">\u2014</div></div>
+      <div id="br"></div>
+      <div class="bktt"><div class="bktl">Total AIME value</div><div class="bktv" id="bt">\u2014</div></div>
+      <div class="bknt" id="bnt"></div>
+    </div>
+
+    <div class="cp" id="cp">
+      <div class="cpe">Your personalized breakdown</div>
+      <div class="cpt" id="cpt">Get your full results</div>
+      <p class="cps" id="cps">We'll email your breakdown and have Alex or Marc reach out within 1 business day. No pressure \u2014 just the numbers.</p>
+      <div class="fg">
+        <div class="ff"><input type="text" id="fn" placeholder="First name"></div>
+        <div class="ff"><input type="text" id="fc" placeholder="Brokerage name"></div>
+        <div class="ff fu"><input type="email" id="fe" placeholder="Work email"></div>
+        <div class="ff fu"><input type="tel" id="fp" placeholder="Mobile (for Alex or Marc to text you)"></div>
+      </div>
+      <button class="cta" onclick="X()">Send My Results & Book a Call \u2192</button>
+      <p class="cpf">Your info goes directly to Alex Webster and Marc Summers. No spam, ever.</p>
+    </div>
+
+    <div class="su" id="su">
+      <div class="sui">\u2713</div>
+      <div class="sut" id="sut">You're on their radar.</div>
+      <div class="sus" id="sus">Alex or Marc will reach out within 1 business day.</div>
+      <a href="https://calendly.com/aime-enterprise" class="bb" target="_blank">Book a call now \u2192</a>
+      <div class="bbn">15 minutes. No deck. Just the numbers.</div>
+    </div>
+  </div>
+
+  <div class="ft">
+    Association of Independent Mortgage Experts<br>Enterprise Membership Program \u2014 Year 1 Pricing (2026)<br><br>
+    Value reflects full tier capacity \u2014 you pay for the tier, so you receive the full value regardless of current LO count. Pricing shown is Year 1 (2026) and may increase in 2027.<br><br>
+    <strong>Tax Disclaimer:</strong> AIME is not a tax advisor and does not provide tax, legal, or accounting advice. Tax savings shown are illustrative only, assuming a 35% effective rate under IRS \u00a7162. Your actual savings depend on your business structure, filing status, and tax situation. Please consult a qualified CPA or tax professional for accuracy.<br><br>
+    Confidential \u2014 for prospect use only.
+  </div>
+</div>
+
+<script>
+// TIER DATA — Updated Year 1 pricing (2026)
+// Catalyst $1,299 | Pinnacle $2,299 | Summit $2,499 (100-199 LOs)
+// Titan split: 200-499 @ $4,499 (founder $3,499) | 500+ @ $5,999 (founder $5,000)
+// VIP = $1,999 + 2 VIP FUSE ($349ea) + 2 HOA ($199ea) = $3,095 per VIP
+// Value calc uses tier MAX LO capacity (not avg)
+// FUSE scales for Titan: 40 (200-499) / 60 (500+)
+const T=[
+  {n:'Spark',    r:'1\u20139',     mn:1,   mx:9,    mo:349,  f:2,  v:1, h:1,  a:0, p:1, k:0,  e:0, s:0, c:'#0D50E7', founder:false},
+  {n:'Momentum', r:'10\u201319',   mn:10,  mx:19,   mo:749,  f:5,  v:1, h:3,  a:0, p:2, k:1,  e:0, s:0, c:'#009CDE', founder:false},
+  {n:'Catalyst', r:'20\u201349',   mn:20,  mx:49,   mo:1299, f:10, v:1, h:5,  a:1, p:3, k:2,  e:0, s:0, c:'#34657F', founder:false},
+  {n:'Pinnacle', r:'50\u201399',   mn:50,  mx:99,   mo:2299, f:25, v:2, h:8,  a:2, p:4, k:4,  e:1, s:1, c:'#013BA6', founder:false},
+  {n:'Summit',   r:'100\u2013199', mn:100, mx:199,  mo:2499, f:30, v:3, h:10, a:3, p:5, k:8,  e:2, s:2, c:'#0D50E7', founder:false},
+  {n:'Titan',    r:'200\u2013499', mn:200, mx:499,  mo:4499, f:40, v:5, h:12, a:5, p:6, k:12, e:4, s:3, c:'#013BA6', founder:true, fmo:3499},
+  {n:'Titan',    r:'500+',         mn:500, mx:99999,mo:5999, f:60, v:5, h:12, a:5, p:6, k:12, e:4, s:3, c:'#5b21b6', founder:true, fmo:5000},
+];
+
+function gt(n){return T.find(t=>n>=t.mn&&n<=t.mx)||null}
+
+// VIP = $1,999 membership + 2 VIP FUSE ($349) + 2 HOA ($199) = $3,095
+const VIP_VAL = 1999 + 2*349 + 2*199; // 3,095
+
+function V(t,n){
+  const cap = t.mx===99999 ? Math.max(n,1500) : t.mx;
+  const m = cap*199;
+  const vm = t.v * VIP_VAL;
+  const fu = t.f*349;
+  const ho = t.h*199;
+  const as = t.a*5000;
+  const st = t.p*1500 + t.k*300 + t.e*2000 + t.s*1000;
+  return {m,vm,fu,ho,as,st,tot:m+vm+fu+ho+as+st,cap};
+}
+
+function $(i){return document.getElementById(i)}
+function ff(n){return '$'+Math.round(n).toLocaleString()}
+function fk(n){return n>=1e6?'$'+(n/1e6).toFixed(1)+'M':n>=1e3?'$'+Math.round(n/1e3)+'K':'$'+Math.round(n)}
+
+let cur=0,dn=false;
+
+function I(v){cur=parseInt(v)||0;$('sl').value=Math.min(cur,700);C()}
+function S(v){cur=parseInt(v);$('lo').value=cur;C()}
+
+function C(){
+  if(!cur||cur<1){$('rs').classList.remove('s');$('tr').classList.remove('s');return}
+  const t=gt(cur);if(!t)return;
+  const v=V(t,cur),an=t.mo*12,mu=v.tot/an,tx=$('tx').checked,at=an*.65;
+
+  // Tier badge
+  $('tr').classList.add('s');
+  $('ti').textContent=t.n[0];$('ti').style.background=t.c;
+  $('tn').textContent=t.n+' Tier';
+  $('trn').textContent=t.r+' loan officers';
+  $('tcn').textContent='$'+t.mo.toLocaleString();
+
+  // Show founder pricing if applicable
+  if(t.founder){
+    $('tcf').textContent='Founder: $'+t.fmo.toLocaleString()+'/mo (Yr 1)';
+    $('tcf').style.display='block';
+  } else {
+    $('tcf').style.display='none';
+  }
+
+  // Titans banner for 200+
+  if(cur>=200) $('tt').classList.add('s'); else $('tt').classList.remove('s');
+
+  $('rs').classList.add('s');
+
+  // Big number
+  $('bv').textContent=fk(v.tot);
+  $('bs').textContent='in annual retail value \u2014 at the '+t.n+' tier'+(t.r.includes('500')?'':' ('+t.r+' LOs)');
+
+  // Metrics
+  $('mm').textContent='$'+t.mo.toLocaleString();
+  $('mx').textContent=mu.toFixed(1)+'x';
+  $('mxs').textContent='$'+mu.toFixed(1)+' per $1 paid';
+
+  if(tx){
+    $('mt').textContent=fk(at)+'/yr';
+    $('mts').textContent='save '+ff(an*.35)+' at 35%';
+    $('mtc').style.opacity='1';
+  } else {
+    $('mt').textContent=ff(an)+'/yr';
+    $('mts').textContent='before tax deduction';
+    $('mtc').style.opacity='.4';
+  }
+
+  // Gap
+  const gap=v.tot-an;
+  $('gv').textContent=fk(gap);
+  $('gd').textContent=fk(gap)+' more in value than you pay \u2014 every year. That\u2019s a '+mu.toFixed(1)+'x return.';
+
+  // Breakdown
+  $('bn').textContent=t.n+' \u2014 '+t.r+' LOs';
+  let rows=[
+    ['Premium Memberships ('+v.cap+' LO capacity \u00d7 $199)',v.m],
+    ['VIP Memberships ('+t.v+' \u00d7 $'+VIP_VAL.toLocaleString()+' \u2014 incl. 2 VIP FUSE + 2 HOA each)',v.vm],
+    ['FUSE GA Tickets ('+t.f+' \u00d7 $349)',v.fu],
+    ['HOA Tickets ('+t.h+' \u00d7 $199)',v.ho],
+  ];
+  if(v.as>0) rows.push(['Ascent Seats ('+t.a+' \u00d7 $5,000)',v.as]);
+  if(v.st>0) rows.push(['Staff Resources (podcast, coaching, CEO access)',v.st]);
+  rows.push(['__fee',an]);
+
+  $('br').innerHTML=rows.map(([l,val])=>l==='__fee'?'<div class="bkr"><div class="bkrl">Annual membership fee</div><div class="bkrv ng">\u2212 '+ff(val)+'</div></div>':'<div class="bkr"><div class="bkrl">'+l+'</div><div class="bkrv">'+ff(val)+'</div></div>').join('');
+  $('bt').textContent=ff(v.tot);
+
+  // Capacity note
+  const nt=$('bnt');
+  if(cur<(t.mx===99999?cur:t.mx)){
+    nt.classList.add('s');
+    nt.textContent='\u2605 Your tier supports up to '+t.mx+' LOs. Value is calculated at full tier capacity \u2014 as you grow, your per-LO cost drops while your value stays locked in.';
+  } else nt.classList.remove('s');
+
+  // Capture
+  if(!dn){
+    $('cpt').textContent='Get your '+t.n+' tier breakdown';
+    $('cps').textContent='We\u2019ll email your full '+t.n+' results and have Alex or Marc reach out within 1 business day. No pressure \u2014 just the numbers.';
+  }
+}
+
+function X(){
+  const nm=$('fn').value.trim(),em=$('fe').value.trim(),co=$('fc').value.trim(),ph=$('fp').value.trim();
+  if(!nm){$('fn').focus();return}
+  if(!em||!em.includes('@')){$('fe').focus();return}
+
+  dn=true;
+  $('cp').style.display='none';
+
+  const t=gt(cur),v=V(t,cur),an=t.mo*12,mu=(v.tot/an).toFixed(1);
+
+  // Show success state immediately (don't wait for webhook)
+  $('sut').textContent=nm.split(' ')[0]+', you\u2019re on their radar.';
+  $('sus').textContent='Alex or Marc will reach out within 1 business day with your '+t.n+' breakdown \u2014 '+ff(v.tot)+' in value, '+mu+'x multiple'+(co?' for '+co:'')+'.';
+  $('su').classList.add('s');
+
+  // Fire webhook to GHL
+  const payload = {
+    first_name: nm,
+    email: em,
+    company_name: co,
+    phone: ph,
+    lo_count: cur,
+    tier: t.n,
+    monthly_cost: t.mo,
+    annual_cost: an,
+    aime_value_total: v.tot,
+    value_multiple: mu + 'x',
+    after_tax_cost: Math.round(an * 0.65),
+    lead_source: 'Enterprise ROI Calculator',
+    membership_value: v.m,
+    vip_value: v.vm,
+    fuse_value: v.fu,
+    hoa_value: v.ho,
+    ascent_value: v.as,
+    staff_value: v.st,
+    tier_capacity: v.cap
+  };
+
+  // Send as form data (bypasses CORS restrictions)
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = 'https://services.leadconnectorhq.com/hooks/jkxvgEvFdjquLpd4fomf/webhook-trigger/e892fd41-42ae-49e8-81b6-7f640855fa2a';
+  form.target = 'ghl_frame';
+  form.style.display = 'none';
+
+  Object.entries(payload).forEach(([key, val]) => {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = key;
+    input.value = val;
+    form.appendChild(input);
+  });
+
+  // Hidden iframe so form submit doesn't navigate the page
+  let iframe = document.getElementById('ghl_frame');
+  if (!iframe) {
+    iframe = document.createElement('iframe');
+    iframe.name = 'ghl_frame';
+    iframe.id = 'ghl_frame';
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+  }
+
+  document.body.appendChild(form);
+  form.submit();
+  form.remove();
+}
+</script>
+</body>
+</html>
